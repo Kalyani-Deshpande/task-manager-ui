@@ -1,46 +1,119 @@
-# Getting Started with Create React App
+# ✅ Task Manager UI
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive **React + TypeScript** frontend for the Task Management API, built with Tailwind CSS.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
 
-In the project directory, you can run:
+## ✨ Features
 
-### `npm start`
+- **Authentication** — Register and login with JWT token management
+- **Task Dashboard** — View all tasks with live stats (Total, Todo, In Progress, Done)
+- **Create Tasks** — Add tasks with title, description, priority and due date
+- **Status Management** — Move tasks through Todo → InProgress → Done → Cancelled
+- **Filter Tasks** — Filter by status using dropdown
+- **Delete Tasks** — Remove tasks with confirmation dialog
+- **Protected Routes** — Auto-redirect to login if not authenticated
+- **Auto Logout** — Redirects to login when JWT token expires
+- **Responsive Design** — Works on all screen sizes
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## 🛠️ Tech Stack
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+| Layer | Technology |
+|---|---|
+| Framework | React 18 |
+| Language | TypeScript |
+| Styling | Tailwind CSS 3 |
+| HTTP Client | Axios |
+| Routing | React Router DOM v6 |
+| API | Task Management REST API (ASP.NET Core) |
 
-### `npm test`
+## 📁 Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+task-manager-ui/
+├── src/
+│   ├── components/
+│   │   └── TaskCard.tsx        # Task card with status/priority badges
+│   ├── pages/
+│   │   ├── LoginPage.tsx       # JWT login form
+│   │   ├── RegisterPage.tsx    # User registration form
+│   │   └── DashboardPage.tsx   # Main task dashboard
+│   ├── services/
+│   │   └── api.ts              # Axios instance + auth/task API calls
+│   ├── types/
+│   │   └── index.ts            # TypeScript interfaces
+│   └── App.tsx                 # Routes + protected route wrapper
+```
 
-### `npm run build`
+## 🚀 Getting Started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Prerequisites
+- Node.js 18+
+- Task Management API running on `http://localhost:5043`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/Kalyani-Deshpande/task-manager-ui.git
+cd task-manager-ui
+npm install
+npm start
+```
 
-### `npm run eject`
+Visit **http://localhost:3000**
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Backend Setup
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Make sure the API is running first:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+git clone https://github.com/Kalyani-Deshpande/task-management-api.git
+cd task-management-api
+docker compose up -d postgres
+dotnet run
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## 📸 Screenshots
 
-## Learn More
+### Login Page
+- Clean card layout with gradient background
+- Email/password fields with validation
+- Link to registration page
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Dashboard
+- Stats panel showing task counts by status
+- Task cards with colour-coded status and priority badges
+- One-click status progression
+- Create task form with priority and due date picker
+- Filter by status dropdown
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🔐 Authentication Flow
+
+```
+User registers/logs in
+      ↓
+JWT token stored in localStorage
+      ↓
+Axios interceptor attaches token to every request
+      ↓
+On 401 response → token cleared → redirect to /login
+```
+
+## 🎨 Task Status Colors
+
+| Status | Color |
+|---|---|
+| 📋 Todo | Gray |
+| ⚡ InProgress | Blue |
+| ✅ Done | Green |
+| ❌ Cancelled | Red |
+
+## 🔗 Related Repository
+
+Backend API: [task-management-api](https://github.com/Kalyani-Deshpande/task-management-api)
+
+## 📄 Licence
+
+MIT
